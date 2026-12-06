@@ -33,6 +33,7 @@ function MyInstance(){
 	this.yMax;
 	this.average;
 	this.myChart=null;
+	this.hideFixed=false;
 	this.myAnnotationsFixed=[];
 	this.myAnnotationsMovable=[];
 	this.myAnnotations=[];
@@ -394,6 +395,7 @@ MyInstance.prototype={
 			}
 			
 
+			this.applyFixedVisibility();
 			this.myAnnotations=this.myAnnotationsFixed.concat(this.myAnnotationsMovable);
 			
 			var Lboxes=document.getElementsByClassName("curLabels");
@@ -567,6 +569,19 @@ MyInstance.prototype={
 					 * **************************************************/
 		
 			
+		 //show/hide the red (fixed, arithmetic) boundary lines; state kept in this.hideFixed
+		 applyFixedVisibility:function(){
+					var hide=!!this.hideFixed;
+					var lists=[this.myAnnotationsFixed];
+					if(this.myChart && this.myChart.options && this.myChart.options.annotation)
+						lists.push(this.myChart.options.annotation.annotations.slice(0,this.myAnnotationsFixed.length));
+					for(var l=0;l<lists.length;l++)
+						for(var i=0;i<lists[l].length;i++){
+							lists[l][i].borderColor=hide?'rgba(0,0,0,0)':'#F15454';
+							lists[l][i].borderWidth=5;
+							lists[l][i].label.enabled=!hide;
+						}
+				},
 		 makeAnnotation:function (val,text,dragFlag,brdrColor,brdrWidth,index){
 					console.log("inside make annot. vla:"+val+" text:"+text+" dragFlag:"+dragFlag+" index:"+index) 
 					var annot;

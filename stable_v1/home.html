@@ -163,9 +163,7 @@
 							<td class="label" id="barChartBtn" title="Bar Chart"><option title="Bar chart" style="background:url('./img/barChart.png');background-repeat:no-repeat;background-position:center center;background-size:40%;" value="" onclick="changeChartType('bar')"></option></td>
 							<td title="Reset Chart"><input type="button" onclick="obj.myChart.destroy();obj.confirmData();obj.plotData();" style="float:right;background:url('./img/resetChart.png');background-repeat:no-repeat;background-position:center center;background-size:40%;" value=""></td>
 							<td class="label"></td>
-							<td class="label"></td>
-							<td class="label"></td>
-							<td class="label"></td>
+							<td class="label" colspan="3" style="font-size:80%;white-space:nowrap;"><label title="Hide the red arithmetic boundary lines"><input type="checkbox" id="hideFixedChk" onchange="obj.hideFixed=this.checked;obj.applyFixedVisibility();if(obj.myChart)obj.myChart.update();"> Hide red bars</label></td>
 							<td class="label"></td>
 							<td title="Zoom(100%)"><input type="button" style="float:right;background:url('./img/resetZoom.png');background-repeat:no-repeat;background-position:center center;background-size:50%;" onclick="obj.myChart.resetZoom()"></td>
 						</tr>
