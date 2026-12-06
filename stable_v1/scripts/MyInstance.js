@@ -577,7 +577,8 @@ MyInstance.prototype={
 						lists.push(this.myChart.options.annotation.annotations.slice(0,this.myAnnotationsFixed.length));
 					for(var l=0;l<lists.length;l++)
 						for(var i=0;i<lists[l].length;i++){
-							lists[l][i].borderWidth=hide?0:5;
+							lists[l][i].borderColor=hide?'rgba(0,0,0,0)':'#F15454';
+							lists[l][i].borderWidth=5;
 							lists[l][i].label.enabled=!hide;
 						}
 				},
